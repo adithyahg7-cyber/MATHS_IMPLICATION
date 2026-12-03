@@ -1,0 +1,3 @@
+{% macro yn(v) %}<span class="status-pill {{ 'valid' if v else 'invalid' }}">{{ '✓ True' if v else '✕ False' }}</span>{% endmacro %}
+{% macro tv(v) %}<span class="tv {{ 't' if v else 'f' }}">{{ 'T' if v else 'F' }}</span>{% endmacro %}
+{% macro chips(items) %}<div class="set-chips">{% for x in items %}<span>{{ x }}</span>{% else %}<em>∅ (empty set)</em>{% endfor %}</div>{% endmacro %}

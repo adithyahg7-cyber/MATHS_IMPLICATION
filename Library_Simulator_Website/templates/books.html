@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Book catalogue{% endblock %}{% block crumb %}Book catalogue{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><div class="eyebrow">THE COLLECTION</div><h1>Book catalogue</h1><p class="subheading">Browse the collection, add titles and issue books to students.</p></div><span class="date-chip">{{ books|length }} titles</span></div>
+<div class="two-col">
+  <div class="panel"><div class="panel-heading"><div><div class="eyebrow">AVAILABLE COLLECTION</div><h3>All books</h3></div></div>
+    <div class="book-grid">{% for book in books %}<div class="book-card"><div class="book-cover cover-{{ loop.index % 5 }}"><span>{{ book.genre[:2]|upper }}</span><small>{{ book.genre }}</small></div><div class="book-info"><b>{{ book.title }}</b><small>{{ book.author }}</small><div class="book-meta"><span>{{ book.id }}</span><span class="{% if book.available_copies > 0 %}available{% else %}unavailable{% endif %}">{{ book.available_copies }}/{{ book.total_copies }} available</span></div></div></div>{% endfor %}</div>
+  </div>
+  <div class="stack">
+    <div class="panel"><div class="eyebrow">CIRCULATION</div><h3>Issue a book</h3><p class="muted">Connect a student with a book and issue date.</p>
+      <form method="post" action="{{ url_for('issue_book') }}" class="form-stack">
+        <label>Student<select name="student_id" required><option value="">Choose student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.name }} · {{ s.id }}</option>{% endfor %}</select></label>
+        <label>Book<select name="book_id" required><option value="">Choose book</option>{% for b in books if b.available_copies > 0 %}<option value="{{ b.id }}">{{ b.title }} · {{ b.id }}</option>{% endfor %}</select></label>
+        <label>Issue date<input type="date" name="issue_date" value="{{ today }}" required></label>
+        <button class="btn btn-primary" type="submit">Issue book <span>→</span></button>
+      </form>
+    </div>
+    <div class="panel"><div class="eyebrow">EXPAND THE LIBRARY</div><h3>Add a book</h3>
+      <form method="post" class="form-stack">
+        <label>Book ID<input name="book_id" placeholder="e.g. B109" required></label>
+        <label>Book title<input name="title" placeholder="Title" required></label>
+        <label>Author<input name="author" placeholder="Author name" required></label>
+        <label>Genre<input name="genre" placeholder="e.g. Fiction" required></label>
+        <label>Number of copies<input type="number" name="copies" min="1" value="1" required></label>
+        <button class="btn btn-outline" type="submit">＋ Add to catalogue</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

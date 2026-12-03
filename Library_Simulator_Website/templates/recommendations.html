@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Recommendations{% endblock %}{% block crumb %}Recommendations{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><div class="eyebrow">SET THEORY IN ACTION</div><h1>Reading connections</h1><p class="subheading">Find common interests and recommend books using set intersection.</p></div><span class="date-chip">A ∩ B</span></div>
+<div class="panel compare-panel"><div class="panel-heading"><div><div class="eyebrow">COMPARE READERS</div><h3>Who shares a reading taste?</h3></div><span class="formula-chip">A ∩ B = shared genres</span></div>
+  <form method="post" class="compare-form"><label>First student<select name="student1" required>{% for s in students %}<option value="{{ s.id }}" {% if result and result.a.id == s.id %}selected{% endif %}>{{ s.name }} · {{ s.id }}</option>{% endfor %}</select></label><div class="compare-symbol">×</div><label>Second student<select name="student2" required>{% for s in students %}<option value="{{ s.id }}" {% if result and result.b.id == s.id %}selected{% endif %}>{{ s.name }} · {{ s.id }}</option>{% endfor %}</select></label><button class="btn btn-primary" type="submit">Compare interests <span>→</span></button></form>
+  {% if result %}
+  <div class="set-display">
+    <div class="set-card"><div class="set-label">SET A · {{ result.a.name }}</div><div class="set-chips">{% for x in result.a.genres %}<span>{{ x }}</span>{% endfor %}</div></div>
+    <div class="set-card"><div class="set-label">SET B · {{ result.b.name }}</div><div class="set-chips">{% for x in result.b.genres %}<span>{{ x }}</span>{% endfor %}</div></div>
+  </div>
+  <div class="operation-grid">
+    <div class="operation-card highlight"><small>INTERSECTION · A ∩ B</small><h3>Shared genres</h3><div class="set-chips">{% for x in result.common %}<span>{{ x }}</span>{% else %}<em>None</em>{% endfor %}</div></div>
+    <div class="operation-card"><small>UNION · A ∪ B</small><h3>All unique genres</h3><div class="set-chips">{% for x in result.union %}<span>{{ x }}</span>{% endfor %}</div></div>
+    <div class="operation-card"><small>DIFFERENCE · A − B</small><h3>Only {{ result.a.name }}</h3><div class="set-chips">{% for x in result.only_a %}<span>{{ x }}</span>{% else %}<em>None</em>{% endfor %}</div></div>
+    <div class="operation-card"><small>DIFFERENCE · B − A</small><h3>Only {{ result.b.name }}</h3><div class="set-chips">{% for x in result.only_b %}<span>{{ x }}</span>{% else %}<em>None</em>{% endfor %}</div></div>
+  </div>
+  <div class="recommendation-result"><div class="eyebrow">BOOKS MATCHING THE INTERSECTION</div><h3>Recommended for both students</h3>
+    {% if result.books %}<div class="recommend-book-grid">{% for book in result.books %}<div class="recommend-book"><div class="mini-cover">{{ book.genre[:2]|upper }}</div><div><b>{{ book.title }}</b><small>{{ book.author }} · {{ book.genre }}</small><span class="{% if book.available_copies > 0 %}available{% else %}unavailable{% endif %}">{{ book.available_copies }} available</span></div></div>{% endfor %}</div>
+    {% else %}<p class="muted">No books currently match the shared genres.</p>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

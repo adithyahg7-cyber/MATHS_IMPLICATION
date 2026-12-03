@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "_macros.html" import yn, tv %}{% block title %}Logic lab{% endblock %}{% block crumb %}Logic lab{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><div class="eyebrow">PROPOSITIONAL & PREDICATE LOGIC</div><h1>Logic lab</h1><p class="subheading">Truth tables, logical equivalence, quantifiers and proof by induction, applied to library records.</p></div><span class="date-chip">p → q</span></div>
+
+<div class="panel"><div class="panel-heading"><div><div class="eyebrow">TRUTH TABLE · FINE RULE</div><h3>p = O(r) "overdue", q = R(r) "still unreturned"</h3></div><span class="formula-chip">p → q ≡ ¬p ∨ q</span></div>
+<div class="table-wrap"><table class="center"><thead><tr><th>p</th><th>q</th><th>p ∧ q</th><th>p → q</th><th>¬p ∨ q</th></tr></thead><tbody>
+{% for vals, out in rows %}<tr><td>{{ tv(vals[0]) }}</td><td>{{ tv(vals[1]) }}</td><td>{{ tv(out[2]) }}</td><td>{{ tv(out[3]) }}</td><td>{{ tv(out[4]) }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted">Fine rule: ¬O(r) → Fine = ₹0 and O(r) → Fine = (days − 14) × ₹{{ rate }}. The last two columns are identical, so the conditional is logically equivalent to ¬p ∨ q.</p></div>
+
+<div class="panel mt"><div class="panel-heading"><div><div class="eyebrow">EQUIVALENCE CHECKER</div><h3>Test any two formulas</h3></div></div>
+<form method="post" class="compare-form"><label>Formula 1<input name="f1" value="{{ f1 }}" class="txt"></label><div class="compare-symbol">≡?</div><label>Formula 2<input name="f2" value="{{ f2 }}" class="txt"></label><button class="btn btn-primary">Check <span>→</span></button></form>
+<p class="muted">Variables: p, q, r. Operators: ~ (not), &amp; (and), | (or), -&gt; (implies), &lt;-&gt; (iff). Try <code>~(p &amp; q)</code> vs <code>~p | ~q</code> (De Morgan).</p>
+{% if custom %}<div class="table-wrap"><table class="center"><thead><tr>{% for n in custom.names %}<th>{{ n }}</th>{% endfor %}<th>F1</th><th>F2</th></tr></thead><tbody>
+{% for vals, out in custom.rows %}<tr>{% for v in vals %}<td>{{ tv(v) }}</td>{% endfor %}<td>{{ tv(out[0]) }}</td><td>{{ tv(out[1]) }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="function-explain"><b>{{ 'Logically equivalent (F1 ≡ F2).' if custom.equiv else 'Not equivalent.' }}</b> F1 is a {{ custom.k1 }}; F2 is a {{ custom.k2 }}.</div>{% endif %}</div>
+
+<div class="two-col mt"><div class="panel"><div class="panel-heading"><div><div class="eyebrow">LIVE FROM DATABASE</div><h3>Quantified statements</h3></div></div>
+{% for sym, text, val in quant %}<div class="mapping-row"><code class="sym">{{ sym }}</code><span class="grow">{{ text }}</span>{{ yn(val) }}</div>{% endfor %}</div>
+<div class="panel"><div class="eyebrow">PREDICATE VALUES</div><h3>O(r), R(r) per record</h3><div class="table-wrap"><table class="center"><thead><tr><th>Rec</th><th>Student</th><th>O(r)</th><th>R(r)</th><th>Fine</th></tr></thead><tbody>{% for r in facts %}<tr><td>#{{ r.id }}</td><td>{{ r.student }}</td><td>{{ tv(r.O) }}</td><td>{{ tv(r.R) }}</td><td>₹{{ r.fine }}</td></tr>{% endfor %}</tbody></table></div></div></div>
+
+<div class="panel mt"><div class="panel-heading"><div><div class="eyebrow">PROOF BY MATHEMATICAL INDUCTION</div><h3>P(n): fine for n overdue days = {{ rate }}n</h3></div></div>
+<div class="proof"><p><b>Base case.</b> n = 0: no overdue days, fine = ₹0 = {{ rate }}·0. ✓</p><p><b>Inductive step.</b> Assume P(k): fine(k) = {{ rate }}k. One more overdue day adds ₹{{ rate }}, so fine(k+1) = {{ rate }}k + {{ rate }} = {{ rate }}(k+1). Hence P(k) → P(k+1).</p><p><b>Conclusion.</b> By induction P(n) holds for every n ≥ 0.</p></div>
+<div class="table-wrap"><table class="center"><thead><tr><th>n</th><th>fine(n)</th><th>fine(n+1) − fine(n)</th></tr></thead><tbody>{% for n, f, d in induction %}<tr><td>{{ n }}</td><td>₹{{ f }}</td><td>₹{{ d }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

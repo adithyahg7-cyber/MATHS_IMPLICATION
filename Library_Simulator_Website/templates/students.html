@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Students{% endblock %}{% block crumb %}Students{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><div class="eyebrow">READING COMMUNITY</div><h1>Students</h1><p class="subheading">Explore student profiles and their favourite genres.</p></div></div>
+<div class="student-grid">{% for s in students %}<div class="panel student-card"><div class="student-avatar avatar-{{ loop.index }}">{{ s.name[0] }}</div><div><div class="eyebrow">{{ s.id }}</div><h3>{{ s.name }}</h3></div><div class="student-divider"></div><div class="eyebrow">FAVOURITE GENRES</div><div class="tag-list">{% for genre in s.genres %}<span class="genre-tag">{{ genre }}</span>{% endfor %}</div><a class="text-link" href="{{ url_for('recommendations') }}">Compare interests →</a></div>{% endfor %}</div>
+<div class="panel" style="margin-top:15px"><div class="eyebrow">REGISTER</div><h3>Add a new student</h3>
+<form method="post" class="form-stack"><label>Student ID<input name="student_id" placeholder="S05" required></label><label>Name<input name="name" placeholder="Student name" required></label><label>Favourite genres (comma-separated)<input name="genres" placeholder="Fiction, Science, Technology" required></label><button class="btn btn-primary" type="submit">Add student</button></form>
+<p class="muted">New students appear automatically in Recommendations, Sets lab, Relations lab and the Function validator. A new student has 0 current books until you issue one, so the Function check will report NOT A FUNCTION until they hold exactly one.</p></div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}{% block crumb %}Overview{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div><div class="eyebrow">YOUR LIBRARY, AT A GLANCE</div><h1>Good day. <span>Welcome back.</span></h1><p class="subheading">A simple space to manage books and explore the mathematics behind reading.</p></div>
+  <form method="post" action="{{ url_for('reset_demo') }}"><button class="btn btn-soft" type="submit" data-confirm="Restore the original demo records?">↻ Reset demo data</button></form>
+</div>
+<div class="hero-banner">
+  <div class="hero-copy"><span class="hero-tag">CHANAKYA UNIVERSITY LIBRARY · DEVANAHALLI, BENGALURU</span><h2>Where reading meets<br><em>discrete mathematics.</em></h2><p>Track books, calculate fines and discover shared reading interests through the power of logic and sets.</p><a class="hero-link" href="{{ url_for('math_lab') }}">Explore the math lab <b>→</b></a></div>
+  <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="book-stack"><i></i><i></i><i></i><i></i><span>READ<br>MORE</span></div><div class="floating-leaf">✦</div></div>
+</div>
+<div class="section-heading"><div><div class="eyebrow">LIBRARY SNAPSHOT</div><h2>Overview</h2></div><span class="date-chip">Today · {{ today }}</span></div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-top"><span class="stat-icon green">▤</span><span class="stat-note">IN CATALOGUE</span></div><div class="stat-number">{{ stats.total_books }}</div><div class="stat-label">Total book copies</div><div class="stat-foot">{{ stats.available }} available now</div></div>
+  <div class="stat-card"><div class="stat-top"><span class="stat-icon mint">♙</span><span class="stat-note">REGISTERED</span></div><div class="stat-number">{{ stats.students }}</div><div class="stat-label">Students</div><div class="stat-foot">Across reading groups</div></div>
+  <div class="stat-card"><div class="stat-top"><span class="stat-icon amber">↗</span><span class="stat-note">ON LOAN</span></div><div class="stat-number">{{ stats.active }}</div><div class="stat-label">Currently issued</div><div class="stat-foot">Awaiting return</div></div>
+  <div class="stat-card"><div class="stat-top"><span class="stat-icon rose">₹</span><span class="stat-note">ACCRUED</span></div><div class="stat-number">₹{{ stats.overdue_total }}</div><div class="stat-label">Overdue fines</div><div class="stat-foot">Based on today's date</div></div>
+</div>
+<div class="content-grid">
+  <div class="panel">
+    <div class="panel-heading"><div><div class="eyebrow">LATEST ACTIVITY</div><h3>Recent issue records</h3></div><a href="{{ url_for('records') }}" class="text-link">View all →</a></div>
+    {% if stats.recent %}
+    <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>BOOK</th><th>ISSUED ON</th><th>STATUS</th></tr></thead><tbody>
+    {% for row in stats.recent %}<tr><td><b>{{ row.student_name }}</b><small>{{ row.student_id }}</small></td><td>{{ row.book_title }}</td><td>{{ row.issue_date }}</td><td>{% if row.return_date %}<span class="pill returned">Returned</span>{% else %}<span class="pill active-pill">Issued</span>{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<div class="empty-state">No issue records yet.</div>{% endif %}
+  </div>
+  <div class="panel quick-panel"><div class="eyebrow">QUICK ACTIONS</div><h3>What would you like to do?</h3>
+    <a class="quick-action" href="{{ url_for('fines') }}"><span class="quick-icon">₹</span><span><b>Calculate a fine</b><small>Check overdue days and charges</small></span><i>→</i></a>
+    <a class="quick-action" href="{{ url_for('recommendations') }}"><span class="quick-icon">✧</span><span><b>Find recommendations</b><small>Compare two students' interests</small></span><i>→</i></a>
+    <a class="quick-action" href="{{ url_for('math_lab') }}"><span class="quick-icon">∑</span><span><b>Open the math lab</b><small>Test relations and functions</small></span><i>→</i></a>
+  </div>
+</div>
+{% endblock %}

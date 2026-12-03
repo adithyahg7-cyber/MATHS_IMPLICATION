@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Fine calculator{% endblock %}{% block crumb %}Fine calculator{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><div class="eyebrow">LOGIC IN ACTION</div><h1>Fine calculator</h1><p class="subheading">Apply the library's borrowing rule and calculate overdue charges.</p></div><span class="date-chip">14-day loan · ₹5/day</span></div>
+<div class="two-col">
+  <div class="panel calculator-panel"><div class="math-icon">ƒ(x)</div><div class="eyebrow">FINE RULE</div><h2>Fair, simple, automatic.</h2><p class="muted">A book is overdue only when its borrowed duration is greater than 14 days.</p>
+    <div class="formula-box"><div>Overdue days = max(0, borrowed days − 14)</div><div>Fine = overdue days × ₹5</div></div>
+    <form method="post" class="form-stack">
+      <label>Issue date<input type="date" name="issue_date" required></label>
+      <label>Return / calculation date<input type="date" name="return_date" value="{{ today }}" required></label>
+      <button class="btn btn-primary" type="submit">Calculate fine <span>→</span></button>
+    </form>
+    {% if result %}<div class="result-box"><div class="eyebrow">CALCULATION RESULT</div><div class="result-number">₹{{ result.amount }}</div><div class="result-details"><span>{{ result.borrowed }} total days</span><span>{{ result.overdue }} overdue days</span></div><p>{% if result.overdue > 0 %}The return is overdue. Fine is applicable.{% else %}Returned within the allowed period. No fine applies.{% endif %}</p></div>{% endif %}
+  </div>
+  <div class="panel"><div class="panel-heading"><div><div class="eyebrow">OPEN TRANSACTIONS</div><h3>Currently issued books</h3></div><span class="count-badge">{{ active|length }}</span></div>
+    {% if active %}<div class="active-list">{% for row in active %}<div class="active-row"><div class="active-book-icon">▤</div><div class="active-main"><b>{{ row.book_title }}</b><small>{{ row.student_name }} · issued {{ row.issue_date }}</small></div><form method="post" action="{{ url_for('return_book', issue_id=row.id) }}" class="return-form"><input type="date" name="return_date" value="{{ today }}" aria-label="Return date"><button class="btn btn-small btn-outline" type="submit">Return</button></form></div>{% endfor %}</div>{% else %}<div class="empty-state">No books are currently issued.</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Issue records{% endblock %}{% block crumb %}Issue records{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><div class="eyebrow">LIBRARY RELATION</div><h1>Issue records</h1><p class="subheading">Every row represents a student-book issue relationship.</p></div></div>
+<div class="panel"><div class="panel-heading"><div><div class="eyebrow">TRANSACTION HISTORY</div><h3>All issue and return records</h3></div><span class="count-badge">{{ records|length }} records</span></div>
+<div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>BOOK</th><th>GENRE</th><th>ISSUE DATE</th><th>RETURN DATE</th><th>RELATION PAIR</th></tr></thead><tbody>
+{% for r in records %}<tr><td><b>{{ r.student_name }}</b><small>{{ r.student_id }}</small></td><td>{{ r.book_title }}</td><td><span class="genre-tag">{{ r.genre }}</span></td><td>{{ r.issue_date }}</td><td>{{ r.return_date or '—' }}</td><td><code>({{ r.student_id }}, {{ r.book_id }})</code></td></tr>{% else %}<tr><td colspan="6" class="empty-state">No records found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
